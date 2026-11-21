@@ -28,7 +28,7 @@ class HierarchyButton(ft.Container):
         self.display_view = ft.Row(
             controls=[
                 ft.Container(width=self.depth * 14),
-                ft.IconButton(ft.Icons.KEYBOARD_ARROW_DOWN, icon_size=20),
+                # ft.IconButton(ft.Icons.KEYBOARD_ARROW_DOWN, icon_size=20),
                 ft.Text(self.widget.name, size=13, weight=ft.FontWeight.BOLD if self.is_selected else None, expand=True),
                 ft.IconButton(ft.Icons.ADD, icon_size=20, on_click=self.on_add)
             ],
