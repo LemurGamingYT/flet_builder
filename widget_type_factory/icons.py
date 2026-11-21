@@ -1,0 +1,125 @@
+from typing import cast
+
+import flet as ft
+
+from widget_type_factory import FieldConstructionObject, property_field_text, register_type
+
+
+def get_icons_dictionary():
+    icons = {}
+    for icon_name in [ico for ico in dir(ft.Icons) if not ico.startswith('__') and ico.isupper()]:
+        suffix = None
+        if icon_name.endswith('_OUTLINED'):
+            suffix = '_OUTLINED'
+        elif icon_name.endswith('_SHARP'):
+            suffix = '_SHARP'
+        elif icon_name.endswith('_ROUND'):
+            suffix = '_ROUND'
+        elif icon_name.endswith('_ROUNDED'):
+            suffix = '_ROUNDED'
+
+        if suffix is None:
+            icons.setdefault(icon_name, {})
+            icons[icon_name][''] = icon_name
+        else:
+            base_icon_name = icon_name.removesuffix(suffix)
+            if base_icon_name not in icons:
+                icons.setdefault(icon_name, {})
+                icons[icon_name][suffix[1:]] = icon_name
+            else:
+                icons[base_icon_name][suffix[1:]] = icon_name
+
+    return icons
+
+@register_type(ft.IconData)
+def icons_picker(obj: FieldConstructionObject[ft.IconData]):
+    # TODO: move this to global or something
+    icons = get_icons_dictionary()
+    
+    def pick_icon(icon: ft.IconData):
+        obj.builder.set_value(obj.widget, obj.field, icon)
+
+        icon_control.icon = icon
+        icon_text.value = icon.name
+        container.update()
+        
+        obj.page.pop_dialog()
+    
+    def create_popup():
+        def show_icon_variants(icon_name: str):
+            def get_icon_name(suffix: str):
+                if suffix == '':
+                    return icon_name
+
+                return f'{icon_name}_{suffix}'
+            
+            variants = icons[icon_name]
+            grid = cast(ft.GridView, dialog.content)
+            grid.controls = [
+                ft.Container(
+                    content=ft.Column(
+                        controls=[
+                            ft.Icon(getattr(ft.Icons, get_icon_name(icon)), size=grid.max_extent),
+                            ft.Text(icon, size=11, color=ft.Colors.GREY_600)
+                        ],
+                        expand=True,
+                        horizontal_alignment=ft.CrossAxisAlignment.CENTER
+                    ),
+                    ink=True, on_click=lambda _, name=icon: pick_icon(getattr(ft.Icons, get_icon_name(name)))
+                )
+                for icon in variants
+            ]
+        
+        # TODO: move icon dialog to global level
+        dialog = ft.AlertDialog(
+            title='Pick Icon',
+            content=ft.GridView(
+                expand=True,
+                runs_count=5,
+                max_extent=75,
+                child_aspect_ratio=1,
+                spacing=5,
+                run_spacing=5,
+                controls=[
+                    ft.Container(
+                        content=ft.Column(
+                            controls=[
+                                ft.Icon(getattr(ft.Icons, icon)),
+                                ft.Text(icon, size=11, color=ft.Colors.GREY_600)
+                            ],
+                            expand=True,
+                            horizontal_alignment=ft.CrossAxisAlignment.CENTER
+                        ),
+                        ink=True, on_click=lambda _, name=icon: show_icon_variants(name)
+                    )
+                    for icon in icons
+                ],
+                width=400
+            ),
+            scrollable=True
+        )
+
+        obj.page.show_dialog(dialog)
+
+    icon_control = ft.Icon(obj.value, size=30, aspect_ratio=1.0)
+    icon_text = ft.Text(
+        obj.value.name if obj.value is not None else 'Default', size=13,
+        color=ft.Colors.GREY_500 if obj.value is None else None
+    )
+    
+    container = ft.Container(
+        width=200,
+        height=30,
+        ink=True,
+        content=ft.Row(controls=[icon_control, icon_text]),
+        border=ft.Border.all(width=1, color=ft.Colors.OUTLINE_VARIANT),
+        on_click=create_popup
+    )
+    
+    return ft.Row(
+        controls=[
+            property_field_text(obj.field.name),
+            container
+        ],
+        alignment=ft.MainAxisAlignment.SPACE_BETWEEN
+    )
