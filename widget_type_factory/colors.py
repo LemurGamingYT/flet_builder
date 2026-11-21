@@ -11,31 +11,26 @@ class Color:
     def get_value(self):
         color_value = self.color
         if self.opacity is not None and color_value is not None:
-            color_value = ft.Colors.with_opacity(self.opacity / 100, color_value)
+            color_value = ft.Colors.with_opacity(max(0, min(100, self.opacity)) / 100, color_value)
 
         return color_value
 
-@register_type(ft.Colors)
-def color_input(obj: FieldConstructionObject[ft.Colors]):
-    def pick_color(col: ft.ColorValue | None = None):
+@register_type(Color)
+def color_input(obj: FieldConstructionObject[Color]):
+    def get_opacity():
+        return int(opacity_field.value or '0')
+    
+    def pick_color(col: ft.Colors | None = None):
         if col is None:
-            col = getattr(obj.widget, f'{obj.field.name}_base', None)
-            base_col = col
-        else:
-            base_col = col
-
-        opacity = max(0, min(100, int(opacity_field.value or '0')))
-        col = ft.Colors.with_opacity(opacity / 100, col) if col is not None else col
-
-        obj.builder.set_value(obj.widget, obj.field, col)
-        setattr(obj.widget, f'{obj.field.name}_base', base_col)
+            current_color_value: Color = getattr(obj.widget, obj.field.name)
+            col = current_color_value.color
         
-        color_showcase.bgcolor = col
-        if isinstance(base_col, (ft.Colors, ft.CupertinoColors)):
-            color_text.value = base_col.name.lower()
-        else:
-            color_text.value = str(base_col)
+        col_value = Color(col, get_opacity())
         
+        obj.builder.set_value(obj.widget, obj.field, col_value)
+
+        color_showcase.bgcolor = col_value.get_value()
+        color_text.value = col.name if col is not None else ''
         color_text.color = ft.Colors.GREY_500 if col is None else None
         container.update()
         
@@ -67,12 +62,12 @@ def color_input(obj: FieldConstructionObject[ft.Colors]):
 
     color_showcase = ft.Container(
         aspect_ratio=1.0,
-        width=30, height=30, bgcolor=obj.value, border_radius=5, border=ft.Border.all(width=1, color=ft.Colors.OUTLINE)
+        width=30, height=30, bgcolor=obj.value.get_value(), border_radius=5, border=ft.Border.all(width=1, color=ft.Colors.OUTLINE)
     )
 
     color_text = ft.Text(
-        obj.value.name if isinstance(obj.value, ft.Colors) else str(obj.value) if obj.value is not None else 'Default', size=13,
-        color=ft.Colors.GREY_500 if obj.value is None else None
+        obj.value.color.name if obj.value.color is not None else 'Default', size=13,
+        color=ft.Colors.GREY_500 if obj.value.color is None else None
     )
 
     opacity_field = ft.TextField(

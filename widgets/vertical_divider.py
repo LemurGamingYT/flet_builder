@@ -3,6 +3,7 @@ from logging import info
 
 import flet as ft
 
+from widget_type_factory.colors import Color
 from widget_type_factory.size import Size
 from widgets import Widget, register_widget
 
@@ -14,7 +15,7 @@ class VerticalDivider(Widget):
 
     width: int | None = field(default=None, metadata={'category': 'appearance'})
     thickness: int | None = field(default=None, metadata={'category': 'appearance'})
-    color: ft.Colors | None = field(default=None, metadata={'category': 'appearance'})
+    color: Color = field(default_factory=Color, metadata={'category': 'appearance'})
     
     size: Size = field(default_factory=Size, metadata={'skip': True})
 

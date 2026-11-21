@@ -3,6 +3,7 @@ from logging import info
 
 import flet as ft
 
+from widget_type_factory.colors import Color
 from widgets import Widget, register_widget
 
 
@@ -13,7 +14,7 @@ class OutlinedButton(Widget):
     
     text: str = field(default='Button', metadata={'category': 'content'})
     icon: ft.IconData | None = field(default=None, metadata={'category': 'content'})
-    icon_color: ft.Colors | None = field(default=None, metadata={'category': 'appearance'})
+    icon_color: Color = field(default_factory=Color, metadata={'category': 'appearance'})
 
     def build(self):
         info(f'creating button control {self.name}')
@@ -29,6 +30,6 @@ class OutlinedButton(Widget):
             )
 
         return ft.OutlinedButton(
-            content=content, icon=self.icon, icon_color=self.icon_color,
+            content=content, icon=self.icon, icon_color=self.icon_color.get_value(),
             **self.base_widget_kwargs()
         )

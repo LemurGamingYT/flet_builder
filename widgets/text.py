@@ -3,6 +3,7 @@ from logging import info
 
 import flet as ft
 
+from widget_type_factory.colors import Color
 from widgets import Widget, register_widget
 
 
@@ -16,12 +17,13 @@ class Text(Widget):
     font_family: str | None = field(default=None, metadata={'category': 'appearance'})
     weight: ft.FontWeight | None = field(default=None, metadata={'category': 'appearance'})
     italic: bool = field(default=False, metadata={'category': 'appearance'})
-    color: ft.Colors | None = field(default=None, metadata={'category': 'appearance'})
+    color: Color = field(default_factory=Color, metadata={'category': 'appearance'})
     
     def build(self):
         info(f'creating text control {self.name}')
 
         return ft.Text(
             value=self.text, size=self.text_size, font_family=self.font_family, weight=self.weight, italic=self.italic,
-            color=self.color, **self.base_widget_kwargs()
+            color=self.color.get_value(),
+            **self.base_widget_kwargs()
         )

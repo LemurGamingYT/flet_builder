@@ -3,6 +3,7 @@ from logging import info
 
 import flet as ft
 
+from widget_type_factory.colors import Color
 from widgets import Widget, register_widget
 
 
@@ -11,9 +12,9 @@ from widgets import Widget, register_widget
 class Container(Widget):
     """A customisable container for other widgets."""
     
-    bgcolor: ft.Colors | None = field(default=None, metadata={'category': 'appearance'})
+    bgcolor: Color = field(default_factory=Color, metadata={'category': 'appearance'})
     ink: bool = field(default=False, metadata={'category': 'appearance'})
-    ink_color: ft.Colors | None = field(default=None, metadata={'category': 'appearance'})
+    ink_color: Color = field(default_factory=Color, metadata={'category': 'appearance'})
     
     def build(self):
         info(f'creating container control {self.name}')
@@ -28,7 +29,7 @@ class Container(Widget):
             )
 
         return ft.Container(
-            content=content, bgcolor=self.bgcolor, ink=self.ink,
+            content=content, bgcolor=self.bgcolor.get_value(), ink=self.ink,
             on_click=(lambda: None) if self.ink else None,
             **self.base_widget_kwargs()
         )

@@ -3,6 +3,7 @@ from logging import info
 
 import flet as ft
 
+from widget_type_factory.colors import Color
 from widgets import Widget, register_widget
 
 
@@ -12,7 +13,7 @@ class IconButton(Widget):
     """Displays an icon that can be clicked."""
 
     icon: ft.IconData = field(default=ft.Icons.ABC, metadata={'category': 'content'})
-    icon_color: ft.Colors | None = field(default=None, metadata={'category': 'appearance'})
+    icon_color: Color = field(default_factory=Color, metadata={'category': 'appearance'})
     icon_size: int | None = field(default=None, metadata={'category': 'appearance'})
 
     def build(self):
@@ -29,4 +30,4 @@ class IconButton(Widget):
                 expand=True
             )
 
-        return ft.IconButton(content, icon_color=self.icon_color, icon_size=self.icon_size, **self.base_widget_kwargs())
+        return ft.IconButton(content, icon_color=self.icon_color.get_value(), icon_size=self.icon_size, **self.base_widget_kwargs())
