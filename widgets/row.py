@@ -1,20 +1,18 @@
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from logging import info
 
 import flet as ft
 
-from widgets import LAYOUT_CATEGORY_METADATA, Widget, register_widget
+from widgets import LayoutWidget, register_widget
 
 
 @dataclass
 @register_widget(ft.Icons.VIEW_COLUMN)
-class Row(Widget):
+class Row(LayoutWidget):
     """Aligns children widgets horizontally."""
-    
-    vertical_alignment: ft.CrossAxisAlignment = field(default=ft.CrossAxisAlignment.START, metadata={**LAYOUT_CATEGORY_METADATA})
-    horizontal_alignment: ft.MainAxisAlignment = field(default=ft.MainAxisAlignment.START, metadata={**LAYOUT_CATEGORY_METADATA})
-    tight: bool = field(default=False, metadata={**LAYOUT_CATEGORY_METADATA})
-    wrap: bool = field(default=False, metadata={**LAYOUT_CATEGORY_METADATA})
+
+    def alignment_keys(self) -> tuple[str, str]:
+        return 'vertical_alignment', 'alignment'
     
     def build(self):
         info(f'creating row node {self.name}')
@@ -24,8 +22,4 @@ class Row(Widget):
             info(f'creating row child control {child.name}')
             controls.append(child.build())
 
-        return ft.Row(
-            controls=controls, tight=self.tight, wrap=self.wrap,
-            alignment=self.horizontal_alignment, vertical_alignment=self.vertical_alignment,
-            **self.base_widget_kwargs()
-        )
+        return ft.Row(controls=controls, **self.base_widget_kwargs())

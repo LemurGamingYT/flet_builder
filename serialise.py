@@ -23,6 +23,7 @@ def serialise_widget(widget: Widget):
         if f.name == 'parent':
             continue
 
+        # TODO: if default value, don't worry about it
         value: Any = getattr(widget, f.name)
         if isinstance(value, Enum):
             value = {

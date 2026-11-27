@@ -62,11 +62,11 @@ def create_typed_widget_property(value, widget: Any, f: Field, builder):
     return func(obj)
 
 def property_field_text(field_name: str, **kwargs):
-    return ft.Text(field_name, size=13, color=ft.Colors.GREY_400, **kwargs)
+    return ft.Text(field_name, size=kwargs.pop('size', 13), color=ft.Colors.GREY_400, **kwargs)
 
 def text_field(
     value: Any = None, hint_text = 'None', on_change: ft.ControlEventHandler[ft.TextField] | None = None,
-    keyboard_type: ft.KeyboardType = ft.KeyboardType.TEXT
+    keyboard_type: ft.KeyboardType = ft.KeyboardType.TEXT, **kwargs
 ):
     return ft.TextField(
         value=str(value) if value is not None else '',
@@ -79,9 +79,10 @@ def text_field(
         },
         filled=True,
         bgcolor=ft.Colors.SURFACE_CONTAINER_LOW,
-        text_size=13,
+        text_size=kwargs.pop('text_size', 13),
         content_padding=4,
-        width=200,
-        height=30,
-        on_change=on_change
+        width=kwargs.pop('width', 200),
+        height=kwargs.pop('height', 30),
+        on_change=on_change,
+        **kwargs
     )

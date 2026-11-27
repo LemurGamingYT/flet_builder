@@ -37,6 +37,8 @@ class WidgetData:
 
 @dataclass
 class Widget(ABC):
+    """The base class for all widgets"""
+    
     name: str = field(metadata={**WIDGET_CATEGORY_METADATA})
     parent: Optional['Widget'] = field(default=None, metadata={'skip': True})
     children: list['Widget'] = field(default_factory=list, metadata={'skip': True})
@@ -92,3 +94,34 @@ class Widget(ABC):
                     return True
 
         return False
+
+@dataclass
+class LayoutWidget(Widget, ABC):
+    """The base class for all layout widgets (e.g. column and row)"""
+    
+    vertical_alignment: ft.MainAxisAlignment = field(default=ft.MainAxisAlignment.START, metadata={**LAYOUT_CATEGORY_METADATA})
+    horizontal_alignment: ft.CrossAxisAlignment = field(default=ft.CrossAxisAlignment.START, metadata={**LAYOUT_CATEGORY_METADATA})
+    
+    tight: bool = field(default=False, metadata={**LAYOUT_CATEGORY_METADATA})
+    wrap: bool = field(default=False, metadata={**LAYOUT_CATEGORY_METADATA})
+    
+    spacing: int = field(default=10, metadata={**LAYOUT_CATEGORY_METADATA})
+    
+    run_spacing: int = field(default=10, metadata={**LAYOUT_CATEGORY_METADATA})
+    run_alignment: ft.MainAxisAlignment = field(default=ft.MainAxisAlignment.START, metadata={**LAYOUT_CATEGORY_METADATA})
+
+    def alignment_keys(self) -> tuple[str, str]:
+        return 'alignment', 'horizontal_alignment'
+
+    def base_widget_kwargs(self) -> dict[str, Any]:
+        vertical_alignment_key, horizontal_alignment_key = self.alignment_keys()
+        return {
+            vertical_alignment_key: self.vertical_alignment,
+            horizontal_alignment_key: self.horizontal_alignment,
+            'tight': self.tight,
+            'wrap': self.wrap,
+            'spacing': self.spacing,
+            'run_spacing': self.run_spacing,
+            'run_alignment': self.run_alignment,
+            **super().base_widget_kwargs()
+        }
