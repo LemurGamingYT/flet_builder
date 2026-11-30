@@ -103,7 +103,7 @@ def icons_picker(obj: FieldConstructionObject[ft.IconData]):
 
     icon_control = ft.Icon(obj.value, size=30, aspect_ratio=1.0)
     icon_text = ft.Text(
-        obj.value.name if obj.value is not None else 'Default', size=13,
+        obj.value.name if obj.value is not None else 'None', size=13,
         color=ft.Colors.GREY_500 if obj.value is None else None
     )
     

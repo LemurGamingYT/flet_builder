@@ -15,6 +15,13 @@ class Container(Widget):
     bgcolor: Color = field(default_factory=Color, metadata={'category': 'appearance'})
     ink: bool = field(default=False, metadata={'category': 'appearance'})
     ink_color: Color = field(default_factory=Color, metadata={'category': 'appearance'})
+
+    shadow_spread_radius: int = field(default=0, metadata={'category': 'shadow'})
+    shadow_blur_radius: int = field(default=0, metadata={'category': 'shadow'})
+    shadow_color: Color = field(default_factory=Color, metadata={'category': 'shadow'})
+    shadow_offset_x: int = field(default=0, metadata={'category': 'shadow'})
+    shadow_offset_y: int = field(default=0, metadata={'category': 'shadow'})
+    shadow_blur_style: ft.BlurStyle = field(default=ft.BlurStyle.NORMAL, metadata={'category': 'shadow'})
     
     # padding: Padding = field(default_factory=Padding, metadata={**LAYOUT_CATEGORY_METADATA})
     
@@ -34,5 +41,9 @@ class Container(Widget):
             content=content, bgcolor=self.bgcolor.get_value(), ink=self.ink,
             on_click=(lambda: None) if self.ink else None,
             # padding=self.padding.get_value(),
+            shadow=ft.BoxShadow(
+                self.shadow_spread_radius, self.shadow_blur_radius, self.shadow_color.get_value(ft.Colors.BLACK) or ft.Colors.BLACK,
+                (self.shadow_offset_x, self.shadow_offset_y), self.shadow_blur_style
+            ),
             **self.base_widget_kwargs()
         )

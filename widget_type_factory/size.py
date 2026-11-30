@@ -1,8 +1,10 @@
 import flet as ft
 
+from serialise import serialisable_type
 from widget_type_factory import FieldConstructionObject, property_field_text, register_type
 
 
+@serialisable_type('Size')
 @ft.value
 class Size:
     width: int | None = None

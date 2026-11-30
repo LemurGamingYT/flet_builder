@@ -41,7 +41,7 @@ class Builder:
 
         self.canvas = ft.Container(expand=True)
 
-        self.properties_col = ft.Column(spacing=8)
+        self.properties_col = ft.Column(expand=True, spacing=8, scroll=ft.ScrollMode.AUTO)
         self.properties_tab = ft.Container(
             padding=4,
             content=self.properties_col,

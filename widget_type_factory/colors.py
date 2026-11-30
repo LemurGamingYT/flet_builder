@@ -1,15 +1,19 @@
+from typing import Any
+
 import flet as ft
 
+from serialise import serialisable_type
 from widget_type_factory import FieldConstructionObject, property_field_text, register_type
 
 
+@serialisable_type('Color')
 @ft.value
 class Color:
     color: ft.Colors | None = None
     opacity: int | None = None
 
-    def get_value(self):
-        color_value = self.color
+    def get_value(self, default: ft.Colors | None = None):
+        color_value = self.color or default
         if self.opacity is not None and color_value is not None:
             color_value = ft.Colors.with_opacity(max(0, min(100, self.opacity)) / 100, color_value)
 

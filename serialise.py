@@ -1,22 +1,49 @@
-from dataclasses import fields
+from dataclasses import Field, fields, is_dataclass
 from enum import Enum
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import flet as ft
+from dacite import Config, from_dict
 
-from widget_type_factory.size import Size
-from widgets import WIDGET_MAP, Widget
+if TYPE_CHECKING:
+    from widgets import Widget
 
 
-def enum_dict(d):
-    enum_name = d['enum-type']
-    member_name = d['member-name']
-    enum = getattr(ft, enum_name)
-    return getattr(enum, member_name)
+serialise_type_registry = {}
 
-def serialise_widget(widget: Widget):
+def serialisable_type(member_name_key: str):
+    def decorator(cls):
+        serialise_type_registry[member_name_key] = cls
+        return cls
+
+    return decorator
+
+def get_class_name(cls):
+    return cls.__class__.__name__
+
+def handle_special_serialisation_cases(value, f: Field):
+    if isinstance(value, Enum):
+        return {
+            'enum-type': get_class_name(value),
+            'member-name': value.name
+        }
+    elif is_dataclass(value):
+        cls_fields = {cls_field.name: getattr(value, cls_field.name) for cls_field in fields(value) if cls_field.init}
+        return {
+            'member-type': get_class_name(value),
+            **cls_fields
+        }
+    elif f.name == 'children':
+        return [
+            serialise_widget(child)
+            for child in value
+        ]
+
+    return value
+
+def serialise_widget(widget: 'Widget'):
     data: dict[str, Any] = {
-        'widget-type': widget.__class__.__name__
+        'widget-type': get_class_name(widget)
     }
     
     for f in fields(widget):
@@ -25,29 +52,26 @@ def serialise_widget(widget: Widget):
 
         # TODO: if default value, don't worry about it
         value: Any = getattr(widget, f.name)
-        if isinstance(value, Enum):
-            value = {
-                'enum-type': value.__class__.__name__,
-                'member-name': value.name
-            }
-        elif isinstance(value, Size):
-            value = {
-                'member-type': 'Size',
-                'width': value.width,
-                'height': value.height
-            }
-
-        if f.name == 'children':
-            value = [
-                serialise_widget(child)
-                for child in value
-            ]
-
+        value = handle_special_serialisation_cases(value, f)
         data[f.name] = value
 
     return data
 
+def deserialise_dict(value):
+    if 'enum-type' in value:
+        enum_name = value['enum-type']
+        member_name = value['member-name']
+        enum = getattr(ft, enum_name)
+        return getattr(enum, member_name)
+    elif 'member-type' in value:
+        cls_type: Any = serialise_type_registry.get(value['member-type'])
+        config = Config()
+        return from_dict(cls_type, value, config)
+
+    return value
+
 def deserialise_widget(data):
+    from widgets import WIDGET_MAP
     widget_type = data.pop('widget-type')
     widget_data = WIDGET_MAP[widget_type]
     cls = widget_data.widget_type
@@ -57,12 +81,8 @@ def deserialise_widget(data):
             continue
 
         if isinstance(value, dict):
-            if 'enum-type' in value:
-                value = enum_dict(value)
-            elif value.get('member-type') == 'Size':
-                value = Size(value['width'], value['height'])
-
-        if attr == 'children' and isinstance(value, list):
+            value = deserialise_dict(value)
+        elif attr == 'children' and isinstance(value, list):
             value = [
                 deserialise_widget(child)
                 for child in value
