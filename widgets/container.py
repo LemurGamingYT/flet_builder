@@ -37,13 +37,17 @@ class Container(Widget):
                 expand=True
             )
 
+        shadow = None
+        if self.shadow_spread_radius != 0 or self.shadow_blur_radius != 0:
+            shadow = ft.BoxShadow(
+                self.shadow_spread_radius, self.shadow_blur_radius, self.shadow_color.get_value(ft.Colors.BLACK) or ft.Colors.BLACK,
+                (self.shadow_offset_x, self.shadow_offset_y), self.shadow_blur_style
+            )
+
         return ft.Container(
             content=content, bgcolor=self.bgcolor.get_value(), ink=self.ink,
             on_click=(lambda: None) if self.ink else None,
             # padding=self.padding.get_value(),
-            shadow=ft.BoxShadow(
-                self.shadow_spread_radius, self.shadow_blur_radius, self.shadow_color.get_value(ft.Colors.BLACK) or ft.Colors.BLACK,
-                (self.shadow_offset_x, self.shadow_offset_y), self.shadow_blur_style
-            ),
+            shadow=shadow,
             **self.base_widget_kwargs()
         )
