@@ -10,7 +10,7 @@ conditions = {}
 
 @dataclass(slots=True)
 class FieldConstructionObject[T]:
-    value: T
+    value: T # TODO: turn this into a property
     value_type: Any
     widget: Any
     field: Field

@@ -4,7 +4,8 @@ from logging import info
 import flet as ft
 
 from widget_type_factory.colors import Color
-from widgets import Widget, register_widget
+from widget_type_factory.padding import Padding
+from widgets import LAYOUT_CATEGORY_METADATA, Widget, register_widget
 
 
 @dataclass
@@ -23,7 +24,7 @@ class Container(Widget):
     shadow_offset_y: int = field(default=0, metadata={'category': 'shadow'})
     shadow_blur_style: ft.BlurStyle = field(default=ft.BlurStyle.NORMAL, metadata={'category': 'shadow'})
     
-    # padding: Padding = field(default_factory=Padding, metadata={**LAYOUT_CATEGORY_METADATA})
+    padding: Padding = field(default_factory=Padding, metadata={**LAYOUT_CATEGORY_METADATA})
     
     def build(self):
         info(f'creating container control {self.name}')
@@ -47,7 +48,7 @@ class Container(Widget):
         return ft.Container(
             content=content, bgcolor=self.bgcolor.get_value(), ink=self.ink,
             on_click=(lambda: None) if self.ink else None,
-            # padding=self.padding.get_value(),
+            padding=self.padding.get_value(),
             shadow=shadow,
             **self.base_widget_kwargs()
         )
