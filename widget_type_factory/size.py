@@ -12,15 +12,18 @@ class Size:
 
 @register_type(Size)
 def width_height_size(obj: FieldConstructionObject[Size]):
+    assert obj.value is not None
     def change_width(e: ft.Event[ft.TextField]):
-        old_size: Size = getattr(obj.widget, obj.field.name)
+        old_size = obj.value
+        assert old_size is not None
         new_size = Size(None if e.control.value == '' else int(e.control.value), old_size.height)
-        obj.builder.set_value(obj.widget, obj.field, new_size)
+        obj.value = new_size
 
     def change_height(e: ft.Event[ft.TextField]):
-        old_size: Size = getattr(obj.widget, obj.field.name)
+        old_size = obj.value
+        assert old_size is not None
         new_size = Size(old_size.width, None if e.control.value == '' else int(e.control.value))
-        obj.builder.set_value(obj.widget, obj.field, new_size)
+        obj.value = new_size
     
     return ft.Row(
         controls=[

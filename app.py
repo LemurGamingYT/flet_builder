@@ -250,8 +250,7 @@ class Builder:
             categories.setdefault(category, [])
 
             info(f'updating {widget.name}\'s {f.name} property')
-            val = getattr(widget, f.name)
-            control = create_typed_widget_property(val, widget, f, self)
+            control = create_typed_widget_property(widget, f, self)
             categories[category].append(control)
 
         for category, controls in categories.items():

@@ -7,6 +7,9 @@ from widget_type_factory import FieldConstructionObject, property_field_text, re
 
 @register_condition(lambda value_type: issubclass(value_type, Enum))
 def enum_dropdown(obj: FieldConstructionObject[Enum]):
+    def on_select(e: ft.Event[ft.Dropdown]):
+        obj.value = obj.value_type(e.control.value)
+    
     return ft.Row(
         controls=[
             property_field_text(obj.field.name),
@@ -26,7 +29,7 @@ def enum_dropdown(obj: FieldConstructionObject[Enum]):
                     ft.DropdownOption(opt.value, opt.name.lower())
                     for opt in list(obj.value_type)
                 ],
-                on_select=lambda e: obj.builder.set_value(obj.widget, obj.field, obj.value_type(e.control.value))
+                on_select=on_select
             )
         ],
         alignment=ft.MainAxisAlignment.SPACE_BETWEEN

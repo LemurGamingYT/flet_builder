@@ -1,6 +1,6 @@
 from dataclasses import Field, dataclass
 from types import NoneType
-from typing import Any, Callable, get_args
+from typing import Any, Callable, Optional, get_args
 
 import flet as ft
 
@@ -10,11 +10,18 @@ conditions = {}
 
 @dataclass(slots=True)
 class FieldConstructionObject[T]:
-    value: T # TODO: turn this into a property
     value_type: Any
     widget: Any
     field: Field
     builder: Any
+
+    @property
+    def value(self) -> Optional[T]:
+        return getattr(self.widget, self.field.name)
+
+    @value.setter
+    def value(self, value: Optional[T]):
+        self.builder.set_value(self.widget, self.field, value)
 
     @property
     def can_be_none(self):
@@ -39,7 +46,7 @@ def register_condition(condition: Callable[[Any], bool]):
 
     return decorator
 
-def create_typed_widget_property(value, widget: Any, f: Field, builder):
+def create_typed_widget_property(widget: Any, f: Field, builder):
     value_type = f.type
     type_args = get_args(value_type)
     if NoneType in type_args:
@@ -58,7 +65,7 @@ def create_typed_widget_property(value, widget: Any, f: Field, builder):
         else:
             raise NotImplementedError(f'unknown type {value_type} on field {f.name}')
     
-    obj = FieldConstructionObject(value, value_type, widget, f, builder)
+    obj = FieldConstructionObject(value_type, widget, f, builder)
     return func(obj)
 
 def property_field_text(field_name: str, **kwargs):

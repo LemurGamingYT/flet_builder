@@ -15,12 +15,13 @@ class Padding:
 
 @register_type(Padding)
 def padding_value(obj: FieldConstructionObject[Padding]):
+    assert obj.value is not None
     def change_value(field_name: str, e: ft.Event[ft.TextField]):
         value = int(e.control.value or '0')
-        new_value = getattr(obj.widget, obj.field.name)
+        new_value = obj.value
         setattr(new_value, field_name, value)
         
-        obj.builder.set_value(obj.widget, obj.field, new_value)
+        obj.value = new_value
     
     container = ft.Container(content=ft.Column(
         controls=[
@@ -46,7 +47,7 @@ def padding_value(obj: FieldConstructionObject[Padding]):
             ft.Row(
                 controls=[
                     property_field_text('bottom'),
-                    text_field(obj.value.top, width=100, on_change=lambda e: change_value('bottom', e))
+                    text_field(obj.value.bottom, width=100, on_change=lambda e: change_value('bottom', e))
                 ]
             ),
         ],

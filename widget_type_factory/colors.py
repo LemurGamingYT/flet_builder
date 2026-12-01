@@ -1,5 +1,3 @@
-from typing import Any
-
 import flet as ft
 
 from serialise import serialisable_type
@@ -9,11 +7,18 @@ from widget_type_factory import FieldConstructionObject, property_field_text, re
 @serialisable_type('Color')
 @ft.value
 class Color:
-    color: ft.Colors | None = None
+    color: str | None = None
     opacity: int | None = None
 
+    @property
+    def flet_colors(self):
+        if self.color is None:
+            return None
+        
+        return ft.Colors(self.color)
+
     def get_value(self, default: ft.Colors | None = None):
-        color_value = self.color or default
+        color_value = self.flet_colors or default
         if self.opacity is not None and color_value is not None:
             color_value = ft.Colors.with_opacity(max(0, min(100, self.opacity)) / 100, color_value)
 
@@ -21,17 +26,19 @@ class Color:
 
 @register_type(Color)
 def color_input(obj: FieldConstructionObject[Color]):
+    assert obj.value is not None
     def get_opacity():
         return int(opacity_field.value or '0')
     
     def pick_color(col: ft.Colors | None = None):
         if col is None:
-            current_color_value: Color = getattr(obj.widget, obj.field.name)
-            col = current_color_value.color
+            current_color_value = obj.value
+            assert current_color_value is not None
+            col = current_color_value.flet_colors
         
         col_value = Color(col, get_opacity())
-        
-        obj.builder.set_value(obj.widget, obj.field, col_value)
+
+        obj.value = col_value
 
         color_showcase.bgcolor = col_value.get_value()
         color_text.value = col.name if col is not None else ''
@@ -70,7 +77,7 @@ def color_input(obj: FieldConstructionObject[Color]):
     )
 
     color_text = ft.Text(
-        obj.value.color.name if obj.value.color is not None else 'Default', size=13,
+        obj.value.flet_colors.name if obj.value.flet_colors is not None else 'Default', size=13,
         color=ft.Colors.GREY_500 if obj.value.color is None else None
     )
 

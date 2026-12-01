@@ -37,7 +37,7 @@ def icons_picker(obj: FieldConstructionObject[ft.IconData]):
     icons = get_icons_dictionary()
     
     def pick_icon(icon: ft.IconData):
-        obj.builder.set_value(obj.widget, obj.field, icon)
+        obj.value = icon
 
         icon_control.icon = icon
         icon_text.value = icon.name
@@ -101,6 +101,8 @@ def icons_picker(obj: FieldConstructionObject[ft.IconData]):
 
         obj.page.show_dialog(dialog)
 
+    # TODO: show no icon if obj.value is None
+    assert obj.value is not None
     icon_control = ft.Icon(obj.value, size=30, aspect_ratio=1.0)
     icon_text = ft.Text(
         obj.value.name if obj.value is not None else 'None', size=13,
