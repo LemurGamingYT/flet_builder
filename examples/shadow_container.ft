@@ -1,0 +1,71 @@
+{
+  "widget-type": "Page",
+  "name": "root",
+  "children": [
+    {
+      "widget-type": "Container",
+      "name": "shadowy_container",
+      "children": [],
+      "size": {
+        "member-type": "Size",
+        "width": 100,
+        "height": 100
+      },
+      "expand": null,
+      "bgcolor": {
+        "member-type": "Color",
+        "color": "surfacecontainer",
+        "opacity": 100
+      },
+      "ink": false,
+      "ink_color": {
+        "member-type": "Color",
+        "color": null,
+        "opacity": null
+      },
+      "shadow_spread_radius": 0,
+      "shadow_blur_radius": 8,
+      "shadow_color": {
+        "member-type": "Color",
+        "color": "shadow",
+        "opacity": 100
+      },
+      "shadow_offset_x": 0,
+      "shadow_offset_y": 4,
+      "shadow_blur_style": {
+        "enum-type": "BlurStyle",
+        "member-name": "NORMAL"
+      },
+      "padding": {
+        "member-type": "Padding",
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      }
+    }
+  ],
+  "size": {
+    "member-type": "Size",
+    "width": null,
+    "height": null
+  },
+  "expand": true,
+  "vertical_alignment": {
+    "enum-type": "MainAxisAlignment",
+    "member-name": "CENTER"
+  },
+  "horizontal_alignment": {
+    "enum-type": "CrossAxisAlignment",
+    "member-name": "CENTER"
+  },
+  "tight": false,
+  "wrap": false,
+  "spacing": 10,
+  "run_spacing": 10,
+  "run_alignment": {
+    "enum-type": "MainAxisAlignment",
+    "member-name": "START"
+  },
+  "n": 1
+}

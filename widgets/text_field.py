@@ -3,7 +3,7 @@ from logging import info
 
 import flet as ft
 
-from widgets import Widget, register_widget
+from widgets import BuildContext, Widget, register_widget
 
 
 @dataclass
@@ -18,7 +18,7 @@ class TextField(Widget):
     label: str | None = field(default=None, metadata={'category': 'appearance'})
     hint_text: str | None = field(default=None, metadata={'category': 'appearance'})
 
-    def build(self):
+    def build(self, ctx: BuildContext):
         info(f'building text field control {self.name}')
 
         return ft.TextField(

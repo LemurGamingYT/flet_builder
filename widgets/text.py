@@ -4,7 +4,7 @@ from logging import info
 import flet as ft
 
 from widget_type_factory.colors import Color
-from widgets import Widget, register_widget
+from widgets import BuildContext, Widget, register_widget
 
 
 @dataclass
@@ -19,7 +19,7 @@ class Text(Widget):
     italic: bool = field(default=False, metadata={'category': 'appearance'})
     color: Color = field(default_factory=Color, metadata={'category': 'appearance'})
     
-    def build(self):
+    def build(self, ctx: BuildContext):
         info(f'creating text control {self.name}')
 
         return ft.Text(

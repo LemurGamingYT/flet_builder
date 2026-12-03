@@ -5,7 +5,7 @@ import flet as ft
 
 from widget_type_factory.colors import Color
 from widget_type_factory.size import Size
-from widgets import Widget, register_widget
+from widgets import BuildContext, Widget, register_widget
 
 
 @dataclass
@@ -19,7 +19,7 @@ class Divider(Widget):
 
     size: Size = field(default_factory=Size, metadata={'skip': True})
 
-    def build(self):
+    def build(self, ctx: BuildContext):
         info(f'creating horizontal divider control {self.name}')
 
         return ft.Divider(height=self.height, thickness=self.thickness, color=self.color.get_value())

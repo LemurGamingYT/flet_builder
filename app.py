@@ -9,7 +9,7 @@ import flet as ft
 from hierarchy import HierarchyButton
 from serialise import deserialise_widget, serialise_widget
 from widget_type_factory import create_typed_widget_property
-from widgets import WIDGET_MAP, Widget
+from widgets import WIDGET_MAP, BuildContext, Widget
 from widgets.page import Page
 
 
@@ -95,7 +95,9 @@ class Builder:
 
     def update_canvas(self):
         info(f'{"-" * 10} rebuilding canvas {"-" * 10}')
-        self.canvas.content = self.root.build()
+
+        ctx = BuildContext()
+        self.canvas.content = self.root.build(ctx)
         self.canvas.update()
 
     def update_hierarchy(self, update = True):

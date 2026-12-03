@@ -3,7 +3,7 @@ from logging import info
 
 import flet as ft
 
-from widgets import Widget, register_widget
+from widgets import BuildContext, Widget, register_widget
 
 
 @dataclass
@@ -14,14 +14,14 @@ class Switch(Widget):
     value: bool = field(default=False, metadata={'category': 'content'})
     label: str | None = field(default=None, metadata={'category': 'appearance'})
 
-    def build(self):
+    def build(self, ctx: BuildContext):
         info(f'creating switch control {self.name}')
 
         if len(self.children) <= 0:
             label = self.label
         elif len(self.children) == 1:
-            label = self.children[0].build()
+            label = self.children[0].build(ctx)
         else:
-            label = ft.Row(controls=self.build_children())
+            label = ft.Row(controls=self.build_children(ctx))
 
         return ft.Switch(value=self.value, label=label, **self.base_widget_kwargs())

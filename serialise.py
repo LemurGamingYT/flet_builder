@@ -64,13 +64,13 @@ def deserialise_dict(value):
         enum = getattr(ft, enum_name)
         return getattr(enum, member_name)
     elif 'member-type' in value:
-        cls_type: Any = serialise_type_registry.get(value['member-type'])
+        cls_type: Any = serialise_type_registry[value['member-type']]
         config = Config()
         return from_dict(cls_type, value, config)
 
     return value
 
-def deserialise_widget(data):
+def deserialise_widget(data) -> 'Widget':
     from widgets import WIDGET_MAP
     widget_type = data.pop('widget-type')
     widget_data = WIDGET_MAP[widget_type]

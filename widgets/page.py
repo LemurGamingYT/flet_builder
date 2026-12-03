@@ -1,9 +1,9 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from logging import info
 
 import flet as ft
 
-from widgets import LayoutWidget, register_widget
+from widgets import LAYOUT_CATEGORY_METADATA, BuildContext, LayoutWidget, register_widget
 
 
 @dataclass
@@ -11,12 +11,9 @@ from widgets import LayoutWidget, register_widget
 class Page(LayoutWidget):
     """The page itself, the root of the rest of the widgets."""
 
-    def build(self):
-        info(f'creating page control {self.name}')
-        
-        controls = []
-        for child in self.children:
-            info(f'creating page child control {child.name}')
-            controls.append(child.build())
+    expand: bool | None = field(default=True, metadata={**LAYOUT_CATEGORY_METADATA})
 
-        return ft.Column(controls=controls, **self.base_widget_kwargs())
+    def build(self, ctx: BuildContext):
+        info(f'creating page control {self.name}')
+
+        return ft.Column(controls=self.build_children(ctx), **self.base_widget_kwargs())

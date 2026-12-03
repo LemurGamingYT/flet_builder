@@ -5,7 +5,7 @@ import flet as ft
 
 from widget_type_factory.colors import Color
 from widget_type_factory.padding import Padding
-from widgets import LAYOUT_CATEGORY_METADATA, Widget, register_widget
+from widgets import LAYOUT_CATEGORY_METADATA, BuildContext, Widget, register_widget
 
 
 @dataclass
@@ -26,15 +26,16 @@ class Container(Widget):
     
     padding: Padding = field(default_factory=Padding, metadata={**LAYOUT_CATEGORY_METADATA})
     
-    def build(self):
+    def build(self, ctx: BuildContext):
         info(f'creating container control {self.name}')
 
         content = None
         if len(self.children) == 1:
-            content = self.children[0].build()
+            content = self.children[0].build(ctx)
+            ctx.add_name(self.children[0].name, content)
         elif len(self.children) > 1:
             content = ft.Column(
-                controls=self.build_children(),
+                controls=self.build_children(ctx),
                 expand=True
             )
 

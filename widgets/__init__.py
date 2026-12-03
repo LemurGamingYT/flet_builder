@@ -24,6 +24,19 @@ def register_widget(icon: ft.IconData, description: str | None = None, widget_na
     return decorator
 
 @dataclass
+class BuildContext:
+    base_cls: Any = None
+
+    def __post_init__(self):
+        self._name_map = {}
+
+    def add_name(self, name: str, control: ft.Control):
+        self._name_map[name] = control
+
+    def get_event_handler(self, name: str):
+        return getattr(self.base_cls, name, None)
+
+@dataclass
 class WidgetData:
     widget_type: type['Widget']
     icon: ft.IconData
@@ -53,7 +66,7 @@ class Widget(ABC):
         return self.__class__.__name__
 
     @abstractmethod
-    def build(self) -> ft.Control:
+    def build(self, ctx: BuildContext) -> ft.Control:
         raise NotImplementedError
 
     def base_widget_kwargs(self) -> dict[str, Any]:
@@ -63,8 +76,15 @@ class Widget(ABC):
             'expand': self.expand
         }
 
-    def build_children(self):
-        return [child.build() for child in self.children]
+    def build_children(self, ctx: BuildContext):
+        children = []
+        for child in self.children:
+            control = child.build(ctx)
+            ctx.add_name(child.name, control)
+
+            children.append(control)
+        
+        return children
 
     def walk(self):
         yield self

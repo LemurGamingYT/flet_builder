@@ -37,8 +37,13 @@ def icons_picker(obj: FieldConstructionObject[ft.IconData]):
     icons = get_icons_dictionary()
     
     def pick_icon(icon: ft.IconData):
+        nonlocal icon_control
         obj.value = icon
 
+        if icon_control is None:
+            icon_control = ft.Icon(icon, size=30, aspect_ratio=1.0)
+            row_controls.insert(0, icon_control)
+        
         icon_control.icon = icon
         icon_text.value = icon.name
         container.update()
@@ -102,18 +107,25 @@ def icons_picker(obj: FieldConstructionObject[ft.IconData]):
         obj.page.show_dialog(dialog)
 
     # TODO: show no icon if obj.value is None
-    assert obj.value is not None
-    icon_control = ft.Icon(obj.value, size=30, aspect_ratio=1.0)
+    if obj.value is None:
+        icon_control = None
+    else:
+        icon_control = ft.Icon(obj.value, size=30, aspect_ratio=1.0)
+    
     icon_text = ft.Text(
         obj.value.name if obj.value is not None else 'None', size=13,
         color=ft.Colors.GREY_500 if obj.value is None else None
     )
-    
+
+    row_controls: list[ft.Control] = [icon_text]
+    if icon_control is not None:
+        row_controls.insert(0, icon_control)
+
     container = ft.Container(
         width=200,
         height=30,
         ink=True,
-        content=ft.Row(controls=[icon_control, icon_text]),
+        content=ft.Row(controls=row_controls),
         border=ft.Border.all(width=1, color=ft.Colors.OUTLINE_VARIANT),
         on_click=create_popup
     )

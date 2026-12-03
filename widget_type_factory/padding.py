@@ -1,8 +1,10 @@
 import flet as ft
 
+from serialise import serialisable_type
 from widget_type_factory import FieldConstructionObject, property_field_text, register_type, text_field
 
 
+@serialisable_type('Padding')
 @ft.value
 class Padding:
     left: int = 0

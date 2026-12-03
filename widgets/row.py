@@ -3,7 +3,7 @@ from logging import info
 
 import flet as ft
 
-from widgets import LayoutWidget, register_widget
+from widgets import BuildContext, LayoutWidget, register_widget
 
 
 @dataclass
@@ -14,12 +14,7 @@ class Row(LayoutWidget):
     def alignment_keys(self) -> tuple[str, str]:
         return 'vertical_alignment', 'alignment'
     
-    def build(self):
+    def build(self, ctx: BuildContext):
         info(f'creating row node {self.name}')
 
-        controls = []
-        for child in self.children:
-            info(f'creating row child control {child.name}')
-            controls.append(child.build())
-
-        return ft.Row(controls=controls, **self.base_widget_kwargs())
+        return ft.Row(controls=self.build_children(ctx), **self.base_widget_kwargs())

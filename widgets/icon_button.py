@@ -4,7 +4,7 @@ from logging import info
 import flet as ft
 
 from widget_type_factory.colors import Color
-from widgets import Widget, register_widget
+from widgets import BuildContext, Widget, register_widget
 
 
 @dataclass
@@ -16,7 +16,7 @@ class IconButton(Widget):
     icon_color: Color = field(default_factory=Color, metadata={'category': 'appearance'})
     icon_size: int | None = field(default=None, metadata={'category': 'appearance'})
 
-    def build(self):
+    def build(self, ctx: BuildContext):
         info(f'creating icon button control {self.name}')
 
         if len(self.children) == 0:
@@ -25,7 +25,7 @@ class IconButton(Widget):
             content = ft.Row(
                 controls=[
                     ft.Icon(self.icon),
-                    *self.build_children()
+                    *self.build_children(ctx)
                 ],
                 expand=True
             )

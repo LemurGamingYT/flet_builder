@@ -3,7 +3,7 @@ from logging import info
 
 import flet as ft
 
-from widgets import LayoutWidget, register_widget
+from widgets import BuildContext, LayoutWidget, register_widget
 
 
 @dataclass
@@ -11,12 +11,7 @@ from widgets import LayoutWidget, register_widget
 class Column(LayoutWidget):
     """Aligns children widgets vertically."""
     
-    def build(self):
+    def build(self, ctx: BuildContext):
         info(f'creating column node {self.name}')
         
-        controls = []
-        for child in self.children:
-            info(f'creating column child control {child.name}')
-            controls.append(child.build())
-
-        return ft.Column(controls=controls, **self.base_widget_kwargs())
+        return ft.Column(controls=self.build_children(ctx), **self.base_widget_kwargs())
