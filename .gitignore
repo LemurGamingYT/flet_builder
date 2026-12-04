@@ -1,4 +1,8 @@
+# remove python files
 __pycache__/
+
+# remove autosave files
+autosave/*
 
 # Flet Builder Test files (ones that haven't been tested and aren't examples)
 .ftt
