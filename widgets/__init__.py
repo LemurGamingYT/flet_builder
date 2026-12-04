@@ -58,6 +58,7 @@ class Widget(ABC):
 
     size: Size = field(default_factory=Size, metadata={**LAYOUT_CATEGORY_METADATA})
     expand: bool | None = field(default=None, metadata={**LAYOUT_CATEGORY_METADATA})
+    visible: bool = field(default=True, metadata={'category': 'behaviour'})
 
     @property
     def key(self):
@@ -73,7 +74,8 @@ class Widget(ABC):
         return {
             'width': self.size.width,
             'height': self.size.height,
-            'expand': self.expand
+            'expand': self.expand,
+            'visible': self.visible
         }
 
     def build_children(self, ctx: BuildContext):

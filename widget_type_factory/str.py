@@ -7,7 +7,12 @@ from widget_type_factory import FieldConstructionObject, property_field_text, re
 def str_field(obj: FieldConstructionObject[str]):
     # TODO: check if name already taken when renaming a widget
     def on_change(e: ft.Event[ft.TextField]):
-        obj.value = e.control.value
+        if obj.can_be_none and e.control.value == '':
+            obj.value = None
+        elif e.control.value == '\'\'' or e.control.value == '""':
+            obj.value = ''
+        else:
+            obj.value = e.control.value
     
     return ft.Row(
         controls=[

@@ -31,3 +31,12 @@ class App:
 
     def find(self, name: str):
         return self._ctx._name_map[name]
+
+    def widget_from_file(self, path: Path):
+        src = path.read_bytes()
+        data = loads(src)
+        return deserialise_widget(data)
+
+    def control_from_file(self, path: Path):
+        widget = self.widget_from_file(path)
+        return widget.build(self._ctx)

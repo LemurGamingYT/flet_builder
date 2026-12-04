@@ -102,7 +102,7 @@
             "member-name": "CENTER"
           },
           "horizontal_alignment": {
-            "enum-type": "CrossAxisAlignment",
+            "enum-type": "MainAxisAlignment",
             "member-name": "CENTER"
           },
           "tight": false,

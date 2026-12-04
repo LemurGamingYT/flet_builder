@@ -17,6 +17,7 @@ class HierarchyButton(ft.Container):
     on_move_up: Optional[Callable[[], None]] = None
     on_move_down: Optional[Callable[[], None]] = None
     on_collapse: Optional[Callable[[], None]] = None
+    on_export: Optional[Callable[[], None]] = None
 
     @property
     def widget(self) -> widgets.Widget:
@@ -63,6 +64,7 @@ class HierarchyButton(ft.Container):
                 ft.PopupMenuItem(content='Move Down', on_click=self.on_move_down),
                 ft.PopupMenuItem(content='Rename', on_click=self.toggle_rename_view),
                 ft.PopupMenuItem(content='Delete', on_click=self.on_delete),
+                ft.PopupMenuItem(content='Export from here', on_click=self.on_export)
             ],
             secondary_trigger=ft.ContextMenuTrigger.DOWN
         )

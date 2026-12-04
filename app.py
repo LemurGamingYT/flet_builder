@@ -1,8 +1,10 @@
+from asyncio import create_task
 from dataclasses import Field, fields
 from datetime import datetime
 from json import dumps, loads
 from logging import info
 from pathlib import Path
+from typing import cast
 
 import flet as ft
 
@@ -150,7 +152,8 @@ class Builder:
             btn = HierarchyButton(
                 data=widget, depth=depth, is_selected=self.selected is not None and self.selected.name == widget.name,
                 on_add=show_dialog, on_select=lambda: self.select(widget.name), on_delete=lambda: self.delete(widget.name),
-                on_rename=submit_name, on_move_up=lambda: self.move_up(widget.name), on_move_down=lambda: self.move_down(widget.name)
+                on_rename=submit_name, on_export=lambda: cast(None, create_task(self.save(widget))),
+                on_move_up=lambda: self.move_up(widget.name), on_move_down=lambda: self.move_down(widget.name)
             )
             
             self.hierarchy_col.controls.append(btn)
@@ -287,17 +290,29 @@ class Builder:
         autosave_file = autosave_dir / f'{time}.ft'
         autosave_file.write_text(src)
 
-    async def save_root(self):
-        data = self.get_root_save_data()
+    async def save_data(self, data):
         src = dumps(data, indent=2)
-        
-        save_file = await ft.FilePicker().save_file(
-            'Save project', file_name='ui.ft',
+        save_path = await ft.FilePicker().save_file(
+            'Save widget', file_name='ui.ft',
             file_type=ft.FilePickerFileType.CUSTOM, allowed_extensions=['ft'],
             src_bytes=src.encode()
         )
-        if save_file is None:
+        if not save_path:
             return
+
+        target = Path(save_path)
+        if target.suffix.lower() != '.ft':
+            target = target.with_name(f'{target.name}.ft')
+
+        target.write_text(src, encoding='utf-8')
+
+    async def save(self, widget: Widget):
+        data = serialise_widget(widget)
+        await self.save_data(data)
+
+    async def save_root(self):
+        data = self.get_root_save_data()
+        await self.save_data(data)
 
     async def pick_json_root(self):
         json_save_file = await ft.FilePicker().pick_files(
@@ -312,6 +327,10 @@ class Builder:
         assert save_file.bytes is not None
 
         data = loads(save_file.bytes)
-        self.n = data.pop('n')
+        if 'n' in data:
+            self.n = data.pop('n')
+        else:
+            self.n = 0
+        
         self.root = deserialise_widget(data)
         self.update()

@@ -59,7 +59,6 @@ def icons_picker(obj: FieldConstructionObject[ft.IconData]):
                 return f'{icon_name}_{suffix}'
             
             variants = icons[icon_name]
-            grid = cast(ft.GridView, dialog.content)
             grid.controls = [
                 ft.Container(
                     content=ft.Column(
@@ -74,32 +73,54 @@ def icons_picker(obj: FieldConstructionObject[ft.IconData]):
                 )
                 for icon in variants
             ]
+
+        def search(e: ft.Event[ft.TextField]):
+            search_term = e.control.value.lower()
+            if search_term == '':
+                for container in containers:
+                    container.visible = True
+            else:
+                for container in containers:
+                    assert isinstance(container.data, str)
+                    container.visible = container.data.lower().startswith(search_term)
+
+            grid.update()
         
         # TODO: move icon dialog to global level
+        containers: list[ft.Control] = [
+            ft.Container(
+                content=ft.Column(
+                    controls=[
+                        ft.Icon(getattr(ft.Icons, icon)),
+                        ft.Text(icon, size=11, color=ft.Colors.GREY_600)
+                    ],
+                    expand=True,
+                    horizontal_alignment=ft.CrossAxisAlignment.CENTER
+                ),
+                data=icon,
+                ink=True, on_click=lambda _, name=icon: show_icon_variants(name)
+            )
+            for icon in icons
+        ]
+
+        grid = ft.GridView(
+            expand=True,
+            runs_count=5,
+            max_extent=75,
+            child_aspect_ratio=1,
+            spacing=5,
+            run_spacing=5,
+            controls=containers,
+            width=400
+        )
+        
         dialog = ft.AlertDialog(
             title='Pick Icon',
-            content=ft.GridView(
-                expand=True,
-                runs_count=5,
-                max_extent=75,
-                child_aspect_ratio=1,
-                spacing=5,
-                run_spacing=5,
+            content=ft.Column(
                 controls=[
-                    ft.Container(
-                        content=ft.Column(
-                            controls=[
-                                ft.Icon(getattr(ft.Icons, icon)),
-                                ft.Text(icon, size=11, color=ft.Colors.GREY_600)
-                            ],
-                            expand=True,
-                            horizontal_alignment=ft.CrossAxisAlignment.CENTER
-                        ),
-                        ink=True, on_click=lambda _, name=icon: show_icon_variants(name)
-                    )
-                    for icon in icons
-                ],
-                width=400
+                    ft.TextField(hint_text='Search...', label='Search', on_change=search),
+                    grid
+                ]
             ),
             scrollable=True
         )

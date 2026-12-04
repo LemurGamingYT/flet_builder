@@ -18,10 +18,14 @@ class TextField(Widget):
     label: str | None = field(default=None, metadata={'category': 'appearance'})
     hint_text: str | None = field(default=None, metadata={'category': 'appearance'})
 
+    on_submit: str | None = field(default=None, metadata={'category': 'event'})
+
     def build(self, ctx: BuildContext):
         info(f'building text field control {self.name}')
 
         return ft.TextField(
             value=self.value, keyboard_type=self.keyboard_type, multiline=self.multiline, read_only=self.read_only,
-            label=self.label, hint_text=self.hint_text, **self.base_widget_kwargs()
+            label=self.label, hint_text=self.hint_text,
+            on_submit=ctx.get_event_handler(self.on_submit) if self.on_submit is not None else None,
+            **self.base_widget_kwargs()
         )
