@@ -1,11 +1,13 @@
+from dataclasses import replace
 from json import loads
 from pathlib import Path
+from typing import Any, Callable, Optional
 
 import flet as ft
 
 from loader import autoload_dir
 from serialise import deserialise_widget
-from widgets import BuildContext
+from widgets import BuildContext, Widget
 
 
 class App:
@@ -29,8 +31,29 @@ class App:
         self._root_build = self._root.build(self._ctx)
         self.page.add(self._root_build)
 
-    def find(self, name: str):
-        return self._ctx._name_map[name]
+    def find[T](self, name: str, name_type: type[T]) -> T:
+        widget = self._ctx._name_map[name]
+        assert isinstance(widget, name_type)
+        
+        return widget
+
+    def clone[T](
+        self, name: str, name_type: type[T],
+        edit_children: Optional[Callable[[Widget], None]] = None,
+        **property_changes: Any
+    ) -> T:
+        widget = self._root.find(name)
+        assert widget is not None
+        
+        cloned_widget = replace(widget, **property_changes)
+        if edit_children is not None:
+            for child in cloned_widget.children:
+                edit_children(child)
+        
+        control = cloned_widget.build(self._ctx)
+        assert isinstance(control, name_type)
+
+        return control
 
     def widget_from_file(self, path: Path):
         src = path.read_bytes()

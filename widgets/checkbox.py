@@ -14,6 +14,8 @@ class Checkbox(Widget):
     value: bool = field(default=False, metadata={'category': 'content'})
     label: str | None = field(default=None, metadata={'category': 'appearance'})
 
+    on_change: str | None = field(default=None, metadata={'category': 'event'})
+
     def build(self, ctx: BuildContext):
         info(f'creating checkbox control {self.name}')
 
@@ -24,4 +26,4 @@ class Checkbox(Widget):
         else:
             label = ft.Row(controls=self.build_children(ctx))
         
-        return ft.Checkbox(value=self.value, label=label, **self.base_widget_kwargs())
+        return ft.Checkbox(value=self.value, label=label, on_change=self.on_change, **self.base_widget_kwargs())

@@ -7,7 +7,7 @@ class Temperature_ConversionApp(App):
     def __init__(self, page: ft.Page) -> None:
         super().__init__(page)
 
-        self.entry: ft.TextField = self.find('entry')
+        self.entry = self.find('entry', ft.TextField)
 
     def celsius(self):
         num = float(self.entry.value)
