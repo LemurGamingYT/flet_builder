@@ -12,6 +12,7 @@ from simple_parsing import ArgumentParser, field
 import flet as ft
 
 from app import Builder
+from loader import load_py_module
 
 
 async def main(page: ft.Page):
@@ -36,6 +37,20 @@ class ViewCommand:
     def execute(self, _):
         raise NotImplementedError
 
+@dataclass
+class ExampleCommand:
+    name: str = field(positional=True, help='The file example you want to run')
+
+    def execute(self, parser: ArgumentParser):
+        path = Path.cwd() / 'examples' / f'{self.name}.py'
+        if not path.exists():
+            parser.error('example file does not exist')
+
+        module = load_py_module(path)
+        assert hasattr(module, 'main')
+
+        ft.run(module.main)
+
 class FTBArgumentParser(ArgumentParser):
     def __init__(self):
         super().__init__()
@@ -43,6 +58,8 @@ class FTBArgumentParser(ArgumentParser):
         self._commands = {}
         
         self.subparsers = self.add_subparsers(dest='action', required=False, parser_class=ArgumentParser)
+
+        self.add_command('example', 'Run an example', ExampleCommand)
 
     def add_command(self, name: str, help: str, cls: type):
         parser = self.subparsers.add_parser(name, help=help)
