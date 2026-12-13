@@ -2,7 +2,7 @@ from dataclasses import Field, field, fields
 
 import flet as ft
 
-from widget_type_factory import FieldConstructionObject, create_typed_widget_property, register_type
+from widget_type_factory import FieldConstructionObject, create_typed_widget_property, property_field_text, register_type
 from widget_type_factory.colors import Color
 
 
@@ -15,9 +15,15 @@ class ButtonStyle:
 @register_type(ButtonStyle)
 def button_style(obj: FieldConstructionObject[ButtonStyle]):
     style_fields = {f.name: f for f in fields(ButtonStyle)}
-    return ft.Column(
+    return ft.Row(
         controls=[
-            create_typed_widget_property(obj.value, style_fields['text_color'], obj.builder),
-            create_typed_widget_property(obj.value, style_fields['bgcolor'], obj.builder)
-        ]
+            property_field_text(obj.field.name.removesuffix('_style')),
+            ft.Column(
+                controls=[
+                    create_typed_widget_property(obj.value, style_fields['text_color'], obj.builder),
+                    create_typed_widget_property(obj.value, style_fields['bgcolor'], obj.builder)
+                ]
+            )
+        ],
+        alignment=ft.MainAxisAlignment.SPACE_BETWEEN
     )
