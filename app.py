@@ -269,8 +269,6 @@ class Builder:
             self.properties_col.update()
 
     def set_value(self, widget: Widget, f: Field, new_value):
-        info(f'changing {f.name} on {widget.name} to {new_value}')
-        
         setattr(widget, f.name, new_value)
         self.update_canvas()
         self.update_hierarchy()
@@ -292,11 +290,7 @@ class Builder:
 
     async def save_data(self, data):
         src = dumps(data, indent=2)
-        save_path = await ft.FilePicker().save_file(
-            'Save widget', file_name='ui.ft',
-            file_type=ft.FilePickerFileType.CUSTOM, allowed_extensions=['ft'],
-            src_bytes=src.encode()
-        )
+        save_path = await ft.FilePicker().save_file('Save widget', file_name='ui.ft', src_bytes=src.encode())
         if not save_path:
             return
 
@@ -315,11 +309,7 @@ class Builder:
         await self.save_data(data)
 
     async def pick_json_root(self):
-        json_save_file = await ft.FilePicker().pick_files(
-            'Open project', with_data=True,
-            file_type=ft.FilePickerFileType.CUSTOM, allowed_extensions=['ft']
-        )
-
+        json_save_file = await ft.FilePicker().pick_files('Open project', with_data=True)
         if not json_save_file:
             return
 

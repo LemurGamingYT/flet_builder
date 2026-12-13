@@ -1,4 +1,4 @@
-from dataclasses import Field, fields, is_dataclass
+from dataclasses import MISSING, Field, fields, is_dataclass
 from enum import Enum
 from typing import TYPE_CHECKING, Any
 
@@ -28,7 +28,14 @@ def handle_special_serialisation_cases(value, f: Field):
             'member-name': value.name
         }
     elif is_dataclass(value):
-        cls_fields = {cls_field.name: getattr(value, cls_field.name) for cls_field in fields(value) if cls_field.init}
+        cls_fields = {
+            cls_field.name: field_value
+            for cls_field in fields(value)
+            if cls_field.init
+            if cls_field.default is not MISSING and (field_value := getattr(value, cls_field.name))
+            if cls_field.default_factory is not MISSING and cls_field.default_factory() == field_value
+        }
+        
         return {
             'member-type': get_class_name(value),
             **cls_fields

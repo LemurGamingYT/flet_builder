@@ -11,6 +11,10 @@ class Color:
     opacity: int | None = None
 
     @property
+    def is_default(self):
+        return self.color is None
+
+    @property
     def flet_colors(self):
         if self.color is None:
             return None
@@ -27,20 +31,17 @@ class Color:
 @register_type(Color)
 def color_input(obj: FieldConstructionObject[Color]):
     assert obj.value is not None
-    def get_opacity():
-        return int(opacity_field.value or '0')
-    
     def pick_color(col: ft.Colors | None = None):
         if col is None:
             current_color_value = obj.value
             assert current_color_value is not None
             col = current_color_value.flet_colors
         
-        col_value = Color(col, get_opacity())
+        col_value = Color(col, int(opacity_slider.value or 100))
 
         obj.value = col_value
 
-        color_showcase.bgcolor = col_value.get_value()
+        color_container.bgcolor = col_value.get_value()
         color_text.value = col.name if col is not None else ''
         color_text.color = ft.Colors.GREY_500 if col is None else None
         container.update()
@@ -71,9 +72,18 @@ def color_input(obj: FieldConstructionObject[Color]):
         
         obj.page.show_dialog(dialog)
 
-    color_showcase = ft.Container(
-        aspect_ratio=1.0,
-        width=30, height=30, bgcolor=obj.value.get_value(), border_radius=5, border=ft.Border.all(width=1, color=ft.Colors.OUTLINE)
+    opacity_slider = ft.Slider(value=100, max=100, label='Opacity', divisions=20, on_change=lambda _: pick_color())
+    color_container = ft.Container(
+        aspect_ratio=1.0, width=30, height=30, bgcolor=obj.value.get_value(), border_radius=5,
+        border=ft.Border.all(width=1, color=ft.Colors.OUTLINE)
+    )
+    
+    color_showcase = ft.ContextMenu(
+        content=color_container,
+        primary_trigger=ft.ContextMenuTrigger.DOWN,
+        primary_items=[
+            ft.PopupMenuItem(opacity_slider)
+        ]
     )
 
     color_text = ft.Text(
@@ -81,44 +91,13 @@ def color_input(obj: FieldConstructionObject[Color]):
         color=ft.Colors.GREY_500 if obj.value.color is None else None
     )
 
-    opacity_field = ft.TextField(
-        value='100',
-        tooltip='Opacity',
-        keyboard_type=ft.KeyboardType.NUMBER,
-        text_size=13,
-        border={
-            ft.ControlState.DEFAULT: ft.OutlineInputBorder(side=ft.BorderSide(color=ft.Colors.OUTLINE_VARIANT)),
-            ft.ControlState.HOVERED: ft.OutlineInputBorder(side=ft.BorderSide(color=ft.Colors.OUTLINE)),
-            ft.ControlState.FOCUSED: ft.OutlineInputBorder(side=ft.BorderSide(color=ft.Colors.OUTLINE))
-        }, # type: ignore
-        filled=True,
-        bgcolor=ft.Colors.SURFACE_CONTAINER,
-        content_padding=4,
-        width=50,
-        on_change=lambda _: pick_color()
-    )
-    
-    opacity_percent_text = ft.Text('%', size=13, color=ft.Colors.GREY_500)
-
     container = ft.Container(
         width=200,
-        height=80,
+        height=30,
         padding=4,
-        content=ft.Column(
-            controls=[
-                ft.Container(
-                    ink=True,
-                    on_click=lambda _: create_popup(),
-                    padding=0,
-                    expand=True,
-                    content=ft.Row(controls=[color_showcase, color_text], alignment=ft.MainAxisAlignment.CENTER, expand=True),
-                ),
-                ft.Divider(height=1, color=ft.Colors.OUTLINE_VARIANT),
-                ft.Row(controls=[opacity_field, opacity_percent_text], alignment=ft.MainAxisAlignment.CENTER, expand=True)
-            ],
-            spacing=4,
-        ),
-        border=ft.Border.all(width=1, color=ft.Colors.OUTLINE_VARIANT)
+        content=ft.Row(controls=[color_showcase, color_text], expand=True),
+        border=ft.Border.all(width=1, color=ft.Colors.OUTLINE_VARIANT),
+        on_click=lambda _: create_popup()
     )
     
     return ft.Row(

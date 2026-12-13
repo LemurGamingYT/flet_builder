@@ -16,7 +16,7 @@ class App:
 
         autoload_dir(Path.cwd() / 'widgets')
         
-        self._current_path = Path.cwd()
+        self._current_path = Path(__file__)
         self._ui_path_name = self.__class__.__name__.removesuffix('App').lower()
         self._ui_path = self._current_path / f'{self._ui_path_name}.ft'
         if not self._ui_path.exists():

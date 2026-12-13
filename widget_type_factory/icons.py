@@ -145,6 +145,7 @@ def icons_picker(obj: FieldConstructionObject[ft.IconData]):
     container = ft.Container(
         width=200,
         height=30,
+        padding=4,
         ink=True,
         content=ft.Row(controls=row_controls),
         border=ft.Border.all(width=1, color=ft.Colors.OUTLINE_VARIANT),

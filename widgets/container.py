@@ -46,10 +46,15 @@ class Container(Widget):
                 (self.shadow_offset_x, self.shadow_offset_y), self.shadow_blur_style
             )
 
+        decoration = ft.BoxDecoration(
+            bgcolor=self.bgcolor.get_value(),
+            shadows=shadow
+        )
+        
         return ft.Container(
-            content=content, bgcolor=self.bgcolor.get_value(), ink=self.ink,
+            content=content, ink=self.ink,
             on_click=(lambda: None) if self.ink else None,
             padding=self.padding.get_value(),
-            shadow=shadow,
+            foreground_decoration=decoration,
             **self.base_widget_kwargs()
         )

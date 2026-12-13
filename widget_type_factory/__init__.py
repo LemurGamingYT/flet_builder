@@ -11,17 +11,17 @@ conditions = {}
 @dataclass(slots=True)
 class FieldConstructionObject[T]:
     value_type: Any
-    widget: Any
+    object: Any
     field: Field
     builder: Any
 
     @property
     def value(self) -> Optional[T]:
-        return getattr(self.widget, self.field.name)
+        return getattr(self.object, self.field.name)
 
     @value.setter
     def value(self, value: Optional[T]):
-        self.builder.set_value(self.widget, self.field, value)
+        self.builder.set_value(self.object, self.field, value)
 
     @property
     def can_be_none(self):
@@ -46,7 +46,7 @@ def register_condition(condition: Callable[[Any], bool]):
 
     return decorator
 
-def create_typed_widget_property(widget: Any, f: Field, builder):
+def create_typed_widget_property(object: Any, f: Field, builder):
     value_type = f.type
     type_args = get_args(value_type)
     if NoneType in type_args:
@@ -65,7 +65,7 @@ def create_typed_widget_property(widget: Any, f: Field, builder):
         else:
             raise NotImplementedError(f'unknown type {value_type} on field {f.name}')
     
-    obj = FieldConstructionObject(value_type, widget, f, builder)
+    obj = FieldConstructionObject(value_type, object, f, builder)
     return func(obj)
 
 def property_field_text(field_name: str, **kwargs):
