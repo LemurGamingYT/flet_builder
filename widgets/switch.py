@@ -1,5 +1,4 @@
 from dataclasses import dataclass, field
-from logging import info
 
 import flet as ft
 
@@ -15,8 +14,6 @@ class Switch(Widget):
     label: str | None = field(default=None, metadata={'category': 'appearance'})
 
     def build(self, ctx: BuildContext):
-        info(f'creating switch control {self.name}')
-
         if len(self.children) <= 0:
             label = self.label
         elif len(self.children) == 1:

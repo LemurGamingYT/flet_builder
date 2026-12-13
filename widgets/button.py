@@ -1,5 +1,4 @@
 from dataclasses import dataclass, field
-from logging import info
 
 import flet as ft
 
@@ -56,11 +55,8 @@ class Button(Widget):
         return ft.ButtonStyle(color=color_dict, bgcolor=bgcolor_dict)
 
     def build(self, ctx: BuildContext):
-        info(f'creating button control {self.name}')
-
         return ft.Button(
-            content=self.text,
-            icon=self.icon, style=self.btn_style, disabled=self.disabled,
+            content=self.text, icon=self.icon, style=self.btn_style, disabled=self.disabled,
             on_click=ctx.get_event_handler(self.on_click) if self.on_click is not None else None,
             **self.base_widget_kwargs()
         )

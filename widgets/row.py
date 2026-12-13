@@ -1,5 +1,4 @@
 from dataclasses import dataclass, field
-from logging import info
 
 import flet as ft
 
@@ -22,6 +21,4 @@ class Row(LayoutWidget):
         return 'vertical_alignment', 'alignment'
     
     def build(self, ctx: BuildContext):
-        info(f'creating row node {self.name}')
-
         return ft.Row(controls=self.build_children(ctx), **self.base_widget_kwargs())

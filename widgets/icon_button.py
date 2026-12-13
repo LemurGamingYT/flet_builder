@@ -1,5 +1,4 @@
 from dataclasses import dataclass, field
-from logging import info
 
 import flet as ft
 
@@ -17,8 +16,6 @@ class IconButton(Widget):
     icon_size: int | None = field(default=None, metadata={'category': 'appearance'})
 
     def build(self, ctx: BuildContext):
-        info(f'creating icon button control {self.name}')
-
         if len(self.children) == 0:
             content = self.icon
         else:

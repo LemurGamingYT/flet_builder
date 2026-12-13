@@ -1,5 +1,4 @@
 from dataclasses import dataclass, field
-from logging import info
 
 import flet as ft
 
@@ -17,6 +16,4 @@ class Icon(Widget):
     icon_size: int | None = field(default=None, metadata={'category': 'appearance'})
 
     def build(self, ctx: BuildContext):
-        info(f'creating icon control {self.name}')
-
         return ft.Icon(self.icon, color=self.icon_color.get_value(), size=self.icon_size, **self.base_widget_kwargs())

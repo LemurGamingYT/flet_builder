@@ -1,5 +1,4 @@
 from dataclasses import dataclass, field
-from logging import info
 
 import flet as ft
 
@@ -20,8 +19,6 @@ class Text(Widget):
     color: Color = field(default_factory=Color, metadata={'category': 'appearance'})
     
     def build(self, ctx: BuildContext):
-        info(f'creating text control {self.name}')
-
         return ft.Text(
             value=self.text, size=self.text_size, font_family=self.font_family, weight=self.weight, italic=self.italic,
             color=self.color.get_value(),

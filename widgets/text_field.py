@@ -1,5 +1,4 @@
 from dataclasses import dataclass, field
-from logging import info
 
 import flet as ft
 
@@ -21,8 +20,6 @@ class TextField(Widget):
     on_submit: str | None = field(default=None, metadata={'category': 'event'})
 
     def build(self, ctx: BuildContext):
-        info(f'building text field control {self.name}')
-
         return ft.TextField(
             value=self.value, multiline=self.multiline, read_only=self.read_only,
             label=self.label, hint_text=self.hint_text,

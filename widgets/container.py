@@ -1,5 +1,4 @@
 from dataclasses import dataclass, field
-from logging import info
 
 import flet as ft
 
@@ -27,8 +26,6 @@ class Container(Widget):
     padding: Padding = field(default_factory=Padding, metadata={**LAYOUT_CATEGORY_METADATA})
     
     def build(self, ctx: BuildContext):
-        info(f'creating container control {self.name}')
-
         content = None
         if len(self.children) == 1:
             content = self.children[0].build(ctx)

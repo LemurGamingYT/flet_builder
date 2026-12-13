@@ -1,5 +1,4 @@
 from dataclasses import dataclass, field
-from logging import info
 
 import flet as ft
 
@@ -20,6 +19,4 @@ class VerticalDivider(Widget):
     size: Size = field(default_factory=Size, metadata={'skip': True})
 
     def build(self, ctx: BuildContext):
-        info(f'creating vertical divider control {self.name}')
-
         return ft.VerticalDivider(width=self.width, thickness=self.thickness, color=self.color)

@@ -1,5 +1,4 @@
 from dataclasses import dataclass, field
-from logging import info
 
 import flet as ft
 
@@ -17,8 +16,6 @@ class Checkbox(Widget):
     on_change: str | None = field(default=None, metadata={'category': 'event'})
 
     def build(self, ctx: BuildContext):
-        info(f'creating checkbox control {self.name}')
-
         if len(self.children) <= 0:
             label = self.label
         elif len(self.children) == 1:
