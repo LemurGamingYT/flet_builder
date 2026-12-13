@@ -41,10 +41,6 @@
       "value": "",
       "multiline": false,
       "read_only": false,
-      "keyboard_type": {
-        "enum-type": "KeyboardType",
-        "member-name": "TEXT"
-      },
       "label": null,
       "hint_text": "What do you need to do?",
       "on_submit": "add_todo"

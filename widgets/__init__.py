@@ -12,6 +12,8 @@ WIDGET_MAP = {}
 WIDGET_CATEGORY_METADATA = {'category': 'widget'}
 LAYOUT_CATEGORY_METADATA = {'category': 'layout'}
 
+EventHandlerType = ft.EventHandler | str | None
+
 def register_widget(icon: ft.IconData, description: str | None = None, widget_name: str | None = None):
     def decorator(cls):
         data = WidgetData(cls, icon, description or cls.__doc__, widget_name)
@@ -33,8 +35,11 @@ class BuildContext:
     def add_name(self, name: str, control: ft.Control):
         self._name_map[name] = control
 
-    def get_event_handler(self, name: str):
-        return getattr(self.base_cls, name, None)
+    def get_event_handler(self, handler: EventHandlerType):
+        if isinstance(handler, str):
+            return getattr(self.base_cls, handler, None)
+
+        return handler
 
 @dataclass
 class WidgetData:

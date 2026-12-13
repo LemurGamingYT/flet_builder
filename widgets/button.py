@@ -3,7 +3,7 @@ from dataclasses import dataclass, field
 import flet as ft
 
 from widget_type_factory.button_style import ButtonStyle
-from widgets import BuildContext, Widget, register_widget
+from widgets import BuildContext, EventHandlerType, Widget, register_widget
 
 
 @dataclass
@@ -16,7 +16,7 @@ class Button(Widget):
     icon: ft.IconData | None = field(default=None, metadata={'category': 'content'})
     icon_size: int | None = field(default=None, metadata={'category': 'appearance'})
 
-    on_click: str | None = field(default=None, metadata={'category': 'events'})
+    on_click: EventHandlerType | None = field(default=None, metadata={'category': 'events'})
 
     disabled: bool = field(default=False, metadata={'category': 'behaviour'})
 

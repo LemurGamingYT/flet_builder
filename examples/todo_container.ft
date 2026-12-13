@@ -1,0 +1,108 @@
+{
+  "widget-type": "Container",
+  "name": "todo_container",
+  "children": [
+    {
+      "widget-type": "Row",
+      "name": "row",
+      "children": [
+        {
+          "widget-type": "Checkbox",
+          "name": "checkbox",
+          "children": [],
+          "size": {
+            "member-type": "Size"
+          },
+          "expand": null,
+          "visible": true,
+          "value": false,
+          "label": "Template",
+          "on_change": null
+        },
+        {
+          "widget-type": "IconButton",
+          "name": "edit",
+          "children": [],
+          "size": {
+            "member-type": "Size"
+          },
+          "expand": null,
+          "visible": true,
+          "icon": {
+            "enum-type": "Icons",
+            "member-name": "CREATE"
+          },
+          "icon_color": {
+            "member-type": "Color"
+          },
+          "icon_size": null
+        },
+        {
+          "widget-type": "IconButton",
+          "name": "delete",
+          "children": [],
+          "size": {
+            "member-type": "Size"
+          },
+          "expand": null,
+          "visible": true,
+          "icon": {
+            "enum-type": "Icons",
+            "member-name": "DELETE"
+          },
+          "icon_color": {
+            "member-type": "Color"
+          },
+          "icon_size": null
+        }
+      ],
+      "size": {
+        "member-type": "Size"
+      },
+      "expand": true,
+      "visible": true,
+      "vertical_alignment": {
+        "enum-type": "CrossAxisAlignment",
+        "member-name": "START"
+      },
+      "horizontal_alignment": {
+        "enum-type": "MainAxisAlignment",
+        "member-name": "CENTER"
+      },
+      "tight": false,
+      "wrap": false,
+      "spacing": 10,
+      "run_spacing": 10,
+      "run_alignment": {
+        "enum-type": "MainAxisAlignment",
+        "member-name": "START"
+      }
+    }
+  ],
+  "size": {
+    "member-type": "Size"
+  },
+  "expand": null,
+  "visible": false,
+  "bgcolor": {
+    "member-type": "Color"
+  },
+  "ink": false,
+  "ink_color": {
+    "member-type": "Color"
+  },
+  "shadow_spread_radius": 0,
+  "shadow_blur_radius": 0,
+  "shadow_color": {
+    "member-type": "Color"
+  },
+  "shadow_offset_x": 0,
+  "shadow_offset_y": 0,
+  "shadow_blur_style": {
+    "enum-type": "BlurStyle",
+    "member-name": "NORMAL"
+  },
+  "padding": {
+    "member-type": "Padding"
+  }
+}

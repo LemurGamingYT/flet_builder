@@ -2,7 +2,7 @@ from dataclasses import dataclass, field
 
 import flet as ft
 
-from widgets import BuildContext, Widget, register_widget
+from widgets import BuildContext, EventHandlerType, Widget, register_widget
 
 
 @dataclass
@@ -17,7 +17,7 @@ class TextField(Widget):
     label: str | None = field(default=None, metadata={'category': 'appearance'})
     hint_text: str | None = field(default=None, metadata={'category': 'appearance'})
 
-    on_submit: str | None = field(default=None, metadata={'category': 'event'})
+    on_submit: EventHandlerType | None = field(default=None, metadata={'category': 'event'})
 
     def build(self, ctx: BuildContext):
         return ft.TextField(

@@ -2,7 +2,7 @@ from dataclasses import dataclass, field
 
 import flet as ft
 
-from widgets import BuildContext, Widget, register_widget
+from widgets import BuildContext, EventHandlerType, Widget, register_widget
 
 
 @dataclass
@@ -13,7 +13,7 @@ class Checkbox(Widget):
     value: bool = field(default=False, metadata={'category': 'content'})
     label: str | None = field(default=None, metadata={'category': 'appearance'})
 
-    on_change: str | None = field(default=None, metadata={'category': 'event'})
+    on_change: EventHandlerType | None = field(default=None, metadata={'category': 'event'})
 
     def build(self, ctx: BuildContext):
         if len(self.children) <= 0:

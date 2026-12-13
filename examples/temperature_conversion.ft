@@ -19,10 +19,6 @@
           "value": "",
           "multiline": false,
           "read_only": false,
-          "keyboard_type": {
-            "enum-type": "KeyboardType",
-            "member-name": "NUMBER"
-          },
           "label": null,
           "hint_text": "Type Number Here"
         },
