@@ -3,126 +3,85 @@
   "name": "root",
   "children": [
     {
-      "widget-type": "Column",
-      "name": "column",
+      "widget-type": "TextField",
+      "name": "entry",
+      "children": [],
+      "size": {
+        "member-type": "Size"
+      },
+      "expand": null,
+      "visible": true,
+      "value": "",
+      "read_only": false,
+      "multiline": false,
+      "label": null,
+      "hint_text": "Enter Temperature",
+      "on_submit": null
+    },
+    {
+      "widget-type": "Row",
+      "name": "row_1",
       "children": [
         {
-          "widget-type": "TextField",
-          "name": "entry",
+          "widget-type": "Button",
+          "name": "to_celsius",
           "children": [],
           "size": {
-            "member-type": "Size",
-            "width": null,
-            "height": null
+            "member-type": "Size"
           },
           "expand": null,
-          "value": "",
-          "multiline": false,
-          "read_only": false,
-          "label": null,
-          "hint_text": "Type Number Here"
+          "visible": true,
+          "text": "To Celsius",
+          "icon": null,
+          "icon_size": null,
+          "on_click": "celsius",
+          "disabled": false,
+          "default_style": {
+            "member-type": "ButtonStyle"
+          },
+          "hover_style": {
+            "member-type": "ButtonStyle"
+          },
+          "disabled_style": {
+            "member-type": "ButtonStyle"
+          }
         },
         {
-          "widget-type": "Row",
-          "name": "actions_row",
-          "children": [
-            {
-              "widget-type": "Button",
-              "name": "to_celsius",
-              "children": [],
-              "size": {
-                "member-type": "Size",
-                "width": null,
-                "height": null
-              },
-              "expand": null,
-              "text": "To Celsius",
-              "color": {
-                "member-type": "Color",
-                "color": null,
-                "opacity": null
-              },
-              "bgcolor": {
-                "member-type": "Color",
-                "color": null,
-                "opacity": null
-              },
-              "icon": null,
-              "icon_color": {
-                "member-type": "Color",
-                "color": null,
-                "opacity": null
-              },
-              "icon_size": null,
-              "on_click": "celsius"
-            },
-            {
-              "widget-type": "Button",
-              "name": "to_fahrenheit",
-              "children": [],
-              "size": {
-                "member-type": "Size",
-                "width": null,
-                "height": null
-              },
-              "expand": null,
-              "text": "To Fahrenheit",
-              "color": {
-                "member-type": "Color",
-                "color": null,
-                "opacity": null
-              },
-              "bgcolor": {
-                "member-type": "Color",
-                "color": null,
-                "opacity": null
-              },
-              "icon": null,
-              "icon_color": {
-                "member-type": "Color",
-                "color": null,
-                "opacity": null
-              },
-              "icon_size": null,
-              "on_click": "fahrenheit"
-            }
-          ],
+          "widget-type": "Button",
+          "name": "to_fahrenheit",
+          "children": [],
           "size": {
-            "member-type": "Size",
-            "width": null,
-            "height": null
+            "member-type": "Size"
           },
           "expand": null,
-          "vertical_alignment": {
-            "enum-type": "MainAxisAlignment",
-            "member-name": "CENTER"
+          "visible": true,
+          "text": "To Fahrenheit",
+          "icon": null,
+          "icon_size": null,
+          "on_click": "fahrenheit",
+          "disabled": false,
+          "default_style": {
+            "member-type": "ButtonStyle"
           },
-          "horizontal_alignment": {
-            "enum-type": "MainAxisAlignment",
-            "member-name": "CENTER"
+          "hover_style": {
+            "member-type": "ButtonStyle"
           },
-          "tight": false,
-          "wrap": false,
-          "spacing": 10,
-          "run_spacing": 10,
-          "run_alignment": {
-            "enum-type": "MainAxisAlignment",
-            "member-name": "START"
+          "disabled_style": {
+            "member-type": "ButtonStyle"
           }
         }
       ],
       "size": {
-        "member-type": "Size",
-        "width": null,
-        "height": null
+        "member-type": "Size"
       },
-      "expand": true,
+      "expand": null,
+      "visible": true,
       "vertical_alignment": {
-        "enum-type": "MainAxisAlignment",
-        "member-name": "CENTER"
+        "enum-type": "CrossAxisAlignment",
+        "member-name": "START"
       },
       "horizontal_alignment": {
-        "enum-type": "CrossAxisAlignment",
+        "enum-type": "MainAxisAlignment",
         "member-name": "CENTER"
       },
       "tight": false,
@@ -136,14 +95,13 @@
     }
   ],
   "size": {
-    "member-type": "Size",
-    "width": null,
-    "height": null
+    "member-type": "Size"
   },
   "expand": true,
+  "visible": true,
   "vertical_alignment": {
     "enum-type": "MainAxisAlignment",
-    "member-name": "START"
+    "member-name": "CENTER"
   },
   "horizontal_alignment": {
     "enum-type": "CrossAxisAlignment",
@@ -157,5 +115,5 @@
     "enum-type": "MainAxisAlignment",
     "member-name": "START"
   },
-  "n": 6
+  "n": 4
 }

@@ -51,9 +51,11 @@ def create_typed_widget_property(object: Any, f: Field, builder):
     type_args = get_args(value_type)
     if NoneType in type_args:
         value_types = tuple(filter(lambda x: x is not NoneType, type_args))
-        assert len(value_types) == 1 # TODO: allow multiple value types
-
-        value_type = value_types[0]
+        assert len(value_types) >= 1, 'no types in value type'
+        if len(value_types) > 1:
+            value_type = value_types[-1]
+        else:
+            value_type = value_types[0]
 
     if value_type in type_map:
         func = type_map[value_type]
